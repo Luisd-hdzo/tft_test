@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ConstruApp{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI Cards -->
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-icon blue"><i class="fas fa-building"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">12</span>
+            <span class="kpi-label">Obras Activas</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fas fa-file-invoice-dollar"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">$2.4M</span>
+            <span class="kpi-label">Cotizaciones del Mes</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon orange"><i class="fas fa-hand-holding-usd"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">$850K</span>
+            <span class="kpi-label">Cuentas por Cobrar</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon red"><i class="fas fa-credit-card"></i></div>
+        <div class="kpi-info">
+            <span class="kpi-value">$620K</span>
+            <span class="kpi-label">Cuentas por Pagar</span>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="charts-grid">
+    <div class="card">
+        <div class="card-header">
+            <h3>Avance de Obras</h3>
+            <select class="card-filter">
+                <option>Este Mes</option>
+                <option>Último Trimestre</option>
+                <option>Este Año</option>
+            </select>
+        </div>
+        <div class="card-body">
+            <div class="progress-list">
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span class="progress-name">Torre Reforma 225</span>
+                        <span class="progress-pct">78%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill blue" style="width: 78%"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span class="progress-name">Residencial Las Lomas</span>
+                        <span class="progress-pct">54%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill green" style="width: 54%"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span class="progress-name">Plaza Comercial Norte</span>
+                        <span class="progress-pct">91%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill blue" style="width: 91%"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span class="progress-name">Oficinas Polanco</span>
+                        <span class="progress-pct">32%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill orange" style="width: 32%"></div></div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span class="progress-name">Bodega Industrial Sur</span>
+                        <span class="progress-pct">15%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill red" style="width: 15%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Ingresos vs Egresos</h3>
+            <select class="card-filter">
+                <option>Últimos 6 Meses</option>
+                <option>Este Año</option>
+            </select>
+        </div>
+        <div class="card-body">
+            <div class="bar-chart">
+                <div class="bar-group">
+                    <div class="bar-pair">
+                        <div class="bar income" style="height: 60%"></div>
+                        <div class="bar expense" style="height: 45%"></div>
+                    </div>
+                    <span class="bar-label">Sep</span>
+                </div>
+                <div class="bar-group">
+                    <div class="bar-pair">
+                        <div class="bar income" style="height: 75%"></div>
+                        <div class="bar expense" style="height: 50%"></div>
+                    </div>
+                    <span class="bar-label">Oct</span>
+                </div>
+                <div class="bar-group">
+                    <div class="bar-pair">
+                        <div class="bar income" style="height: 55%"></div>
+                        <div class="bar expense" style="height: 60%"></div>
+                    </div>
+                    <span class="bar-label">Nov</span>
+                </div>
+                <div class="bar-group">
+                    <div class="bar-pair">
+                        <div class="bar income" style="height: 85%"></div>
+                        <div class="bar expense" style="height: 55%"></div>
+                    </div>
+                    <span class="bar-label">Dic</span>
+                </div>
+                <div class="bar-group">
+                    <div class="bar-pair">
+                        <div class="bar income" style="height: 70%"></div>
+                        <div class="bar expense" style="height: 65%"></div>
+                    </div>
+                    <span class="bar-label">Ene</span>
+                </div>
+                <div class="bar-group">
+                    <div class="bar-pair">
+                        <div class="bar income" style="height: 90%"></div>
+                        <div class="bar expense" style="height: 50%"></div>
+                    </div>
+                    <span class="bar-label">Feb</span>
+                </div>
+            </div>
+            <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot income"></span> Ingresos</span>
+                <span class="legend-item"><span class="legend-dot expense"></span> Egresos</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Row -->
+<div class="bottom-grid">
+    <!-- Recent Cotizaciones -->
+    <div class="card">
+        <div class="card-header">
+            <h3>Cotizaciones Recientes</h3>
+            <a href="/cotizaciones" class="card-link">Ver todas</a>
+        </div>
+        <div class="card-body">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Cliente</th>
+                        <th>Monto</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>COT-2024-089</td>
+                        <td>Grupo Inmobiliario MX</td>
+                        <td>$1,250,000</td>
+                        <td><span class="badge green">Aprobada</span></td>
+                    </tr>
+                    <tr>
+                        <td>COT-2024-088</td>
+                        <td>Desarrollos del Valle</td>
+                        <td>$780,000</td>
+                        <td><span class="badge orange">Pendiente</span></td>
+                    </tr>
+                    <tr>
+                        <td>COT-2024-087</td>
+                        <td>Constructora Alfa</td>
+                        <td>$2,100,000</td>
+                        <td><span class="badge blue">En Revisión</span></td>
+                    </tr>
+                    <tr>
+                        <td>COT-2024-086</td>
+                        <td>Arq. Roberto Méndez</td>
+                        <td>$340,000</td>
+                        <td><span class="badge red">Rechazada</span></td>
+                    </tr>
+                    <tr>
+                        <td>COT-2024-085</td>
+                        <td>Inmuebles del Pacífico</td>
+                        <td>$950,000</td>
+                        <td><span class="badge green">Aprobada</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Upcoming Mantenimientos -->
+    <div class="card">
+        <div class="card-header">
+            <h3>Próximos Mantenimientos</h3>
+            <a href="/mantenimientos" class="card-link">Ver todos</a>
+        </div>
+        <div class="card-body">
+            <div class="maintenance-list">
+                <div class="maintenance-item">
+                    <div class="maintenance-date">
+                        <span class="date-day">25</span>
+                        <span class="date-month">Feb</span>
+                    </div>
+                    <div class="maintenance-info">
+                        <span class="maintenance-title">Revisión eléctrica - Torre Reforma</span>
+                        <span class="maintenance-sub">Contrato: CR-2024-012</span>
+                    </div>
+                    <span class="badge orange">Próximo</span>
+                </div>
+                <div class="maintenance-item">
+                    <div class="maintenance-date">
+                        <span class="date-day">28</span>
+                        <span class="date-month">Feb</span>
+                    </div>
+                    <div class="maintenance-info">
+                        <span class="maintenance-title">Impermeabilización - Residencial Lomas</span>
+                        <span class="maintenance-sub">Contrato: CR-2024-008</span>
+                    </div>
+                    <span class="badge blue">Programado</span>
+                </div>
+                <div class="maintenance-item">
+                    <div class="maintenance-date">
+                        <span class="date-day">03</span>
+                        <span class="date-month">Mar</span>
+                    </div>
+                    <div class="maintenance-info">
+                        <span class="maintenance-title">Pintura exterior - Plaza Norte</span>
+                        <span class="maintenance-sub">Contrato: CR-2024-015</span>
+                    </div>
+                    <span class="badge blue">Programado</span>
+                </div>
+                <div class="maintenance-item">
+                    <div class="maintenance-date">
+                        <span class="date-day">07</span>
+                        <span class="date-month">Mar</span>
+                    </div>
+                    <div class="maintenance-info">
+                        <span class="maintenance-title">Mantenimiento HVAC - Oficinas Polanco</span>
+                        <span class="maintenance-sub">Contrato: CR-2024-003</span>
+                    </div>
+                    <span class="badge green">Confirmado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
